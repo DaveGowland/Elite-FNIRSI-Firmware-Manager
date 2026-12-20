@@ -1,0 +1,43 @@
+# Everything Is Ignored First. Only Source, Tests And Help Belong In This Repository
+*
+!*/
+!/README.md
+!/LICENSE
+!/.gitignore
+!/.clang-format
+!/Elite_FNIRSI_Firmware_Manager.sln
+!/Elite_FNIRSI_Firmware_Manager.vcxproj
+!/Source/*.cpp
+!/Source/*.h
+!/Source/*.rc
+!/Source/*.manifest
+!/Source/Resources/*.ico
+!/Source/Resources/*.png
+!/Tests/*.cpp
+!/Tests/Run_Tests.ps1
+!/Tests/Example_Meter/Private/Qualified_Meter.h
+!/Documents/*.html
+!/Documents/Main_Window.png
+!/Documents/Meter Startup Picture/LOGO2C53T.jpg
+
+# Never Publish These, Even If The List Above Is Changed Later
+/Source/Private/
+/Firmware/
+/Diagnostics/
+/Logs/
+/ZIP/
+/Build/
+/_Backups/
+_Bin/
+_Obj/
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.log
+*.zip
+*.bin
+*.hex
+Settings.ini
+Settings*.json

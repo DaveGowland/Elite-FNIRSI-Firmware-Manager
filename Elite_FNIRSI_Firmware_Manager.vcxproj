@@ -1,0 +1,101 @@
+<?xml version="1.0" ?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  
+
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C5B76A0A-64B4-4DCE-9C0C-34519B7739A1}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props"/>
+  
+
+  <PropertyGroup Label="Configuration">
+    <PlatformToolset>v145</PlatformToolset>
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  
+
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props"/>
+  
+
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)Build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)Build\Intermediate\$(Platform)\$(Configuration)\</IntDir>
+    <LocalDebuggerWorkingDirectory>$(ProjectDir)</LocalDebuggerWorkingDirectory>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+      <Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+      <WarningLevel>Level4</WarningLevel>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PreprocessorDefinitions>UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>setupapi.lib;cfgmgr32.lib;comctl32.lib;comdlg32.lib;shell32.lib;ole32.lib;bcrypt.lib;hid.lib;uuid.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- Keep The Local Folder Path Out Of The Program File -->
+      <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
+      <SubSystem>Windows</SubSystem>
+      <UACExecutionLevel>RequireAdministrator</UACExecutionLevel>
+    </Link>
+  </ItemDefinitionGroup>
+  
+
+  <ItemGroup>
+    <ClInclude Include="Source\Data_Folder.h"/>
+    <ClInclude Include="Source\Message_Kind.h"/>
+    <ClInclude Include="Source\Resource_IDs.h"/>
+    <ClInclude Include="Source\Splash_Screen.h"/>
+    <ClInclude Include="Source\Instrument_Device.h"/>
+    <ClInclude Include="Source\IAP_Image.h"/>
+    <ClInclude Include="Source\HID_Readback.h"/>
+    <ClInclude Include="Source\Guided_Support.h"/>
+    <ClInclude Include="Source\Private\Qualified_Meter.h" Condition="Exists('Source\Private\Qualified_Meter.h')"/>
+    <ClInclude Include="Source\Session_Name.h"/>
+    <ClInclude Include="Source\Settings_File.h"/>
+    <ClInclude Include="Source\Write_Journal.h"/>
+    <ClInclude Include="Source\Structured_Log.h"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Source\Resources\Program_Icon.ico"/>
+    <Image Include="Source\Resources\Splash_Screen.png"/>
+    <ResourceCompile Include="Source\Version.rc"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Data_Folder.cpp"/>
+    <ClCompile Include="Source\Message_Kind.cpp"/>
+    <ClCompile Include="Source\Splash_Screen.cpp"/>
+    <ClCompile Include="Source\Main_Window.cpp"/>
+    <ClCompile Include="Source\Instrument_Device.cpp"/>
+    <ClCompile Include="Source\IAP_Image.cpp"/>
+    <ClCompile Include="Source\HID_Readback.cpp"/>
+    <ClCompile Include="Source\Guided_Support.cpp"/>
+    <ClCompile Include="Source\Session_Name.cpp"/>
+    <ClCompile Include="Source\Settings_File.cpp"/>
+    <ClCompile Include="Source\Write_Journal.cpp"/>
+    <ClCompile Include="Source\Structured_Log.cpp"/>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="Source\Program.manifest"/>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets"/>
+</Project>
